@@ -1,6 +1,6 @@
-# DSpro · Multimodal Video RAG
+# Video RAG
 
-Search a media library by what is shown, spoken, or heard, then ask questions about the relevant material. DSpro combines video ingestion, multimodal retrieval, and an LLM-backed chat interface in a Python application.
+Search a media library by what is shown, spoken, or heard, then ask questions about the relevant material. Video RAG combines video ingestion, multimodal retrieval, and an LLM-backed chat interface in a Python application.
 
 **Status:** Experimental application with implemented ingestion, search, chat, and graph workflows. Running inference requires model assets that are not included in this repository.
 
@@ -46,8 +46,8 @@ The browser is served by FastAPI. Compose starts the backend and Qdrant; the LLM
 - Run an LLM server such as LM Studio on the host and load a model that fits your hardware. The model identifier must match the identifier exposed by that server.
 
 ```bash
-git clone https://github.com/RAMZI0TO99/DSpro.git
-cd DSpro
+git clone https://github.com/RAMZI0TO99/video-rag.git
+cd video-rag
 ```
 
 Copy the supplied `.env.example` to `.env` in the repository root; Compose requires the file even when no API key is used. The template contains empty optional credential fields, so local LM Studio and Ollama need no keys.

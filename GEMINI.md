@@ -1,4 +1,4 @@
-# DSpro Acoustic Search MODALITY & CLAP ARCHITECTURE
+# Video RAG acoustic search and CLAP architecture
 
 This document explains the upgrade from text-based BGE transcript embeddings to **true acoustic feature vectors** using the **LAION-CLAP** model (`laion/clap-htsat-unfused`), supported by our isolated audio extractor worker.
 
