@@ -29,7 +29,11 @@ jobs:
         run: python -m pip install --disable-pip-version-check --no-cache-dir -r requirements-test.txt
       - name: Test lightweight units
         run: python -m pytest tests -q
-      - name: Validate Compose configuration
+      - name: Validate local Compose bindings
         run: |
           cp .env.example .env
-          docker compose config --quiet
+          docker compose config --format json |
+            jq --exit-status '
+              [.services.backend.ports[], .services.qdrant.ports[]] |
+              length == 3 and all(.[]; .host_ip == "127.0.0.1")
+            '

@@ -5,8 +5,8 @@ services:
     image: qdrant/qdrant:latest
     container_name: dspro_qdrant
     ports:
-      - "6333:6333" # REST API
-      - "6334:6334" # gRPC
+      - "${VIDEO_RAG_HOST_BIND:-127.0.0.1}:6333:6333" # REST API
+      - "${VIDEO_RAG_HOST_BIND:-127.0.0.1}:6334:6334" # gRPC
     volumes:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped
@@ -19,7 +19,7 @@ services:
       dockerfile: Dockerfile
     container_name: dspro_backend
     ports:
-      - "8000:8000"
+      - "${VIDEO_RAG_HOST_BIND:-127.0.0.1}:8000:8000"
     env_file:
       - .env
     environment:

@@ -92,7 +92,7 @@ Edit the explicit `environment:` values in Compose to change these defaults. Val
 docker compose up --build
 ```
 
-Open the application at **http://localhost:8000/** and the API reference at **http://localhost:8000/docs**.
+Open the application at **http://127.0.0.1:8000/** and the API reference at **http://127.0.0.1:8000/docs**.
 
 Use **Settings** in the UI to select a provider, base URL, and model. For Ollama on the host, the configured OpenAI-compatible endpoint is `http://host.docker.internal:11434/v1`; enter the exact model name you have installed. From inside the backend container, `localhost` refers to that container.
 
@@ -100,17 +100,25 @@ UI settings are saved to `settings.json` and take precedence over environment de
 
 ### Configuration boundaries
 
-The current application is intended for a trusted local environment. It has no authentication layer, and its settings endpoint returns the configured API key. Do not expose the backend or Qdrant publicly as configured.
+Compose binds the application and Qdrant ports to `127.0.0.1` by default. The backend still reaches Qdrant on the internal Compose network. For a trusted LAN test, set `VIDEO_RAG_HOST_BIND` in `.env` to the host's LAN IPv4 address and recreate the services. The application has no authentication layer, and its settings endpoint returns the configured API key. Keep these ports private.
 
 Local LLM selection keeps generation on that server; selecting a remote provider sends prompts and retrieved text to it. Fully offline operation is not guaranteed: application startup resets `HF_HUB_OFFLINE` despite the Compose setting, and the frontend references external font and graph-script resources.
 
 ## Example workflow
 
-1. Start with a short MP4 containing speech and a visible object or slide.
-2. Click **+ Files**, upload it, and wait for ingestion to finish. The upload endpoint enforces a 2 GiB per-file limit and checks the MIME type.
-3. Search for a phrase or visible event, then inspect the returned snippet and timestamp against the source media.
-4. Select the relevant media and ask a question whose answer appears in the transcript or on-screen text.
-5. Inspect the graph view to explore extracted entities and relationships; treat these as model-generated interpretations.
+Start with the [nine-second calibration clip](examples/calibration-clip.mp4). It contains three synthetic title cards and audio cues. You can use it without uploading personal footage.
+
+1. Click **+ Files**, upload the clip, and wait for ingestion to finish. The upload endpoint enforces a 2 GiB per-file limit and checks the MIME type.
+2. Try searching for `PUMP STATUS NOMINAL` or `TARGET PRESSURE 42 PSI`. Check the returned snippets against the source timestamps.
+3. Select the clip and ask “What target pressure appears on screen?” The last card shows **42 PSI** at **00:06–00:09**.
+
+| Clip time | On-screen clue |
+|---|---|
+| 00:00–00:03 | SYSTEM CHECK |
+| 00:03–00:06 | PUMP STATUS NOMINAL |
+| 00:06–00:09 | TARGET PRESSURE 42 PSI |
+
+The table gives the source content for checking OCR, search, and chat. Model configuration and indexing affect the returned snippets and timestamps. For spoken search, repeat the workflow with a short MP4 that has a speech track.
 
 For an API client, send this JSON body to `POST /search` after ingesting media:
 
