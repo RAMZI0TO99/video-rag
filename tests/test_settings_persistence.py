@@ -99,3 +99,16 @@ def test_unicode_settings_round_trip(settings_path):
     settings = config.LLMSettings(model="نموذج محلي")
     config.save_settings(settings)
     assert config.load_settings() == settings
+
+
+def test_public_settings_redact_api_key_and_report_presence():
+    public = config.public_settings(config.LLMSettings(api_key="secret-value"))
+
+    assert "api_key" not in public
+    assert public["api_key_present"] is True
+
+
+def test_preserve_api_key_when_browser_submits_an_unchanged_blank_field():
+    payload = config.preserve_api_key({"provider": "custom", "api_key": ""}, "secret-value")
+
+    assert payload["api_key"] == "secret-value"

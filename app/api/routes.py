@@ -9,7 +9,13 @@ import cv2
 import json
 
 from app.core.schemas import SearchRequest, ChatRequest, VideoMoveRequest
-from app.core.config import llm_settings, save_settings, LLMSettings
+from app.core.config import (
+    LLMSettings,
+    llm_settings,
+    preserve_api_key,
+    public_settings,
+    save_settings,
+)
 from app.services.llm_service import llm_service
 from app.services.graph_service import graph_service
 from app.services import vector_search
@@ -981,18 +987,18 @@ def move_video(video_id: str, request: VideoMoveRequest):
 # =====================================================================
 @router.get("/api/settings/llm")
 def get_llm_settings():
-    return llm_settings.model_dump()
+    return public_settings(llm_settings)
 
 @router.post("/api/settings/llm")
 def update_llm_settings(new_settings: dict):
+    global llm_settings
     try:
         import app.core.config as config
-        updated = LLMSettings(**new_settings)
+        updated = LLMSettings(**preserve_api_key(new_settings, llm_settings.api_key))
         # Update the module-level reference globally
         config.llm_settings = updated
         
         # Also update the local reference in routes.py
-        global llm_settings
         llm_settings = updated
         
         save_settings(llm_settings)

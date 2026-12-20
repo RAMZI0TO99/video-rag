@@ -29,6 +29,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check --no-cache-dir -r requirements-test.txt
       - name: Test lightweight units
         run: python -m pytest tests -q
+      - name: Run no-model request demo
+        run: python -m examples.request_validation_demo
       - name: Validate local Compose bindings
         run: |
           cp .env.example .env
