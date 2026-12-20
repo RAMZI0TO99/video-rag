@@ -17,6 +17,22 @@ class LLMSettings(BaseModel):
     model: str = "Llama-3.2-3B-Instruct-Q4_K_M"
     api_key: str = ""
 
+
+def public_settings(settings: LLMSettings) -> dict:
+    """Return settings safe for the unauthenticated browser configuration view."""
+    payload = settings.model_dump(exclude={"api_key"})
+    payload["api_key_present"] = bool(settings.api_key.strip())
+    return payload
+
+
+def preserve_api_key(settings_data: dict, current_api_key: str) -> dict:
+    """Keep an existing key when the browser submits an unchanged blank field."""
+    payload = dict(settings_data)
+    if not payload.get("api_key"):
+        payload["api_key"] = current_api_key
+    return payload
+
+
 def load_settings() -> LLMSettings:
     # First, try to load from settings.json (created by the UI dynamically)
     if os.path.exists(SETTINGS_FILE):

@@ -1176,7 +1176,10 @@ settingsBtn.addEventListener('click', async () => {
             settingsProvider.value = data.provider;
             settingsBaseurl.value = data.base_url;
             settingsModel.value = data.model;
-            settingsApikey.value = data.api_key;
+            settingsApikey.value = '';
+            settingsApikey.placeholder = data.api_key_present
+                ? 'Key already configured. Leave blank to keep it.'
+                : 'Enter a provider key if required';
             updateSettingsFields();
             settingsOverlay.style.display = 'flex';
         }
