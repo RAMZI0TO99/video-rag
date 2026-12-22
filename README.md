@@ -1,5 +1,7 @@
 # Video RAG
 
+[![CI](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml/badge.svg)](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml) [![Latest release](https://img.shields.io/github/v/release/RAMZI0TO99/video-rag)](https://github.com/RAMZI0TO99/video-rag/releases)
+
 Search a media library by what is shown, spoken, or heard, then ask questions about the relevant material. Video RAG combines video ingestion, multimodal retrieval, and an LLM-backed chat interface in a Python application.
 
 **Status:** Experimental application with implemented ingestion, search, chat, and graph workflows. Running inference requires model assets that are not included in this repository.
