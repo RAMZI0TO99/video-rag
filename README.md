@@ -1,14 +1,14 @@
-# Video RAG
+![Video RAG. An orange aperture selects one frame from a film strip.](assets/video-rag-cover.jpg)
 
-[![CI](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml/badge.svg)](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml) [![Latest release](https://img.shields.io/github/v/release/RAMZI0TO99/video-rag)](https://github.com/RAMZI0TO99/video-rag/releases)
+**Find a moment in video by what was shown, said, or heard.** Video RAG searches frames, transcripts, and audio, then uses the retrieved material to answer questions. Results link back to timestamps you can check.
 
-Search a media library by what is shown, spoken, or heard, then ask questions about the relevant material. Video RAG combines video ingestion, multimodal retrieval, and an LLM-backed chat interface in a Python application.
+[**Try the request-validation demo**](docs/PORTFOLIO_EVIDENCE.md#no-model-demo) · [Calibration clip](docs/PORTFOLIO_EVIDENCE.md#calibration-clip) · [Set up local inference](#setup)
 
 Co-authored by [Ramzi Alashmali](https://github.com/RAMZI0TO99) and [Seham Al-Damari](https://github.com/sihamaness22-design/sihamaness22-design).
 
-**Status:** Experimental application with implemented ingestion, search, chat, and graph workflows. Running inference requires model assets that are not included in this repository.
+The request demo runs without models. The experimental retrieval and chat application requires [separate model assets](#2-supply-the-model-assets).
 
-For a quick reviewer path, see [`docs/PORTFOLIO_EVIDENCE.md`](docs/PORTFOLIO_EVIDENCE.md) for the no-model request demo, calibration clip, and validation boundaries.
+[![CI](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml/badge.svg)](https://github.com/RAMZI0TO99/video-rag/actions/workflows/request-validation.yml) [![Latest release](https://img.shields.io/github/v/release/RAMZI0TO99/video-rag)](https://github.com/RAMZI0TO99/video-rag/releases)
 
 ## What it does
  
