@@ -6,6 +6,8 @@ date-released: 2026-12-20
 authors:
   - family-names: Alashmali
     given-names: Ramzi
+  - family-names: Al-Damari
+    given-names: Seham
 repository-code: "https://github.com/RAMZI0TO99/video-rag"
 abstract: "A local-first video search and chat application that combines visual, audio, transcript, and OCR retrieval."
 keywords:

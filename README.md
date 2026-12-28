@@ -4,6 +4,8 @@
 
 Search a media library by what is shown, spoken, or heard, then ask questions about the relevant material. Video RAG combines video ingestion, multimodal retrieval, and an LLM-backed chat interface in a Python application.
 
+Co-authored by [Ramzi Alashmali](https://github.com/RAMZI0TO99) and [Seham Al-Damari](https://github.com/sihamaness22-design/sihamaness22-design).
+
 **Status:** Experimental application with implemented ingestion, search, chat, and graph workflows. Running inference requires model assets that are not included in this repository.
 
 For a quick reviewer path, see [`docs/PORTFOLIO_EVIDENCE.md`](docs/PORTFOLIO_EVIDENCE.md) for the no-model request demo, calibration clip, and validation boundaries.
