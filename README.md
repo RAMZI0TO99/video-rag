@@ -9,7 +9,7 @@ Search a media library by what is shown, spoken, or heard, then ask questions ab
 For a quick reviewer path, see [`docs/PORTFOLIO_EVIDENCE.md`](docs/PORTFOLIO_EVIDENCE.md) for the no-model request demo, calibration clip, and validation boundaries.
 
 ## What it does
-
+ 
 - Ingests video, audio, images, and PDFs through a browser interface with progress reporting.
 - Splits video into scenes, transcribes speech with WhisperX, and extracts English and Arabic on-screen text with EasyOCR.
 - Searches visual embeddings, acoustic embeddings, and transcript/OCR text in Qdrant, returning media references and timestamps.
@@ -164,3 +164,4 @@ python -m pytest tests
 The no-model request demo can be run independently with `python -m examples.request_validation_demo`.
 
 GitHub Actions runs these tests and validates the Compose configuration on Python 3.11 and 3.13 for pull requests and pushes to `main`. The settings tests cover successful saves, serialization and write failures, replacement failures, and Unicode round trips. The workflow does not build the inference image or start services.
+test
